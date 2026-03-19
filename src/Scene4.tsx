@@ -73,7 +73,7 @@ export const Scene4: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
       <Sequence from={368} durationInFrames={Math.round(4 * fps)} layout="none">
-        <ImageBRoll src="vercel-screenshot.png" panY={0} scale={1.08} />
+        <ImageBRoll src="vercel-screenshot.png" panY={0} scale={1.12} />
       </Sequence>
       <Sequence from={615} durationInFrames={Math.round(4 * fps)} layout="none">
         <VideoBRoll src="vercel-screen-recording.mov" durationSeconds={4} />

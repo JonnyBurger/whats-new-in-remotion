@@ -77,7 +77,7 @@ const SfxUrlList: React.FC = () => {
         style={{
           height: FADE_HEIGHT,
           bottom: "auto",
-          background: "linear-gradient(to bottom, white, transparent)",
+          background: "linear-gradient(to bottom, white, rgba(255, 255, 255, 0))",
           pointerEvents: "none",
         }}
       />
@@ -86,7 +86,7 @@ const SfxUrlList: React.FC = () => {
         style={{
           height: FADE_HEIGHT,
           top: "auto",
-          background: "linear-gradient(to top, white, transparent)",
+          background: "linear-gradient(to top, white, rgba(255, 255, 255, 0))",
           pointerEvents: "none",
         }}
       />

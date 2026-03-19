@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { Audio } from "@remotion/media";
 
-const BLUE = "#4290f5";
+export const BLUE = "#4290f5";
 
 let fontLoaded = false;
 

@@ -12,3 +12,4 @@ Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.overrideWebpackConfig(enableTailwind);
 Config.setExperimentalVisualMode(true)
+Config.setExperimentalClientSideRenderingEnabled(true)

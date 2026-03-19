@@ -1,13 +1,14 @@
 import "./index.css";
 import { Composition, CalculateMetadataFunction } from "remotion";
-import { MyComposition, VIDEO_FILES, SILENCES } from "./Composition";
+import { MyComposition, MyCompositionSchema, VIDEO_FILES, SILENCES } from "./Composition";
+import type { MyCompositionProps } from "./Composition";
 import { CodeTransitionDemo } from "./CodeTransitionDemo";
 
 const FPS = 30;
 
 const calculateMetadata: CalculateMetadataFunction<
-  Record<string, unknown>
-> = async () => {
+  MyCompositionProps
+> = async ({ props }) => {
   let totalFrames = 0;
   for (const file of VIDEO_FILES) {
     const silence = SILENCES[file];
@@ -18,6 +19,7 @@ const calculateMetadata: CalculateMetadataFunction<
 
   return {
     durationInFrames: totalFrames,
+    defaultOutName: `whats-new-${props.platform}`,
   };
 };
 
@@ -31,6 +33,8 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1920}
         height={1080}
+        schema={MyCompositionSchema}
+        defaultProps={{ platform: "youtube" } satisfies MyCompositionProps}
         calculateMetadata={calculateMetadata}
       />
       <Composition

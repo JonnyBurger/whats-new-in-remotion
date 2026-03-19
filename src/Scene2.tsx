@@ -44,7 +44,7 @@ export const Scene2: React.FC = () => {
           src={staticFile(FILE)}
           trimBefore={trimBefore}
           trimAfter={trimAfter}
-          playbackRate={1}
+
         />
       </AbsoluteFill>
       <SlideInOverlay startAt={0.5}>

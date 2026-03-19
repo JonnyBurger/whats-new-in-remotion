@@ -40,6 +40,11 @@ export const ImageBRoll: React.FC<ImageBRollProps> = ({
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
+  const currentScale = interpolate(frame, [0, duration], [1, scale], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   const translateY = interpolate(frame, [0, duration], [0, panY], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -60,7 +65,7 @@ export const ImageBRoll: React.FC<ImageBRollProps> = ({
           height: "100%",
           objectFit: "contain",
           transformOrigin: "top center",
-          transform: `scale(${scale}) translateY(${translateY}%)`,
+          transform: `scale(${currentScale}) translateY(${translateY}%)`,
         }}
       />
     </AbsoluteFill>

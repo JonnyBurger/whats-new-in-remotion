@@ -1,0 +1,467 @@
+1
+00:00:00,280 --> 00:00:01,679
+Here are some of the things that
+
+2
+00:00:01,679 --> 00:00:03,120
+we recently improved in
+
+3
+00:00:03,120 --> 00:00:03,879
+Remotion.
+
+4
+00:00:03,879 --> 00:00:05,639
+First up, Light Leaks.
+
+5
+00:00:05,639 --> 00:00:09,699
+They are a common effect in
+video editing and now we have a
+
+6
+00:00:09,699 --> 00:00:11,960
+native component for it.
+
+7
+00:00:11,960 --> 00:00:15,400
+They are procedurally generated,
+so there are an infinite amount
+
+8
+00:00:15,400 --> 00:00:19,800
+of variations for it and also
+they can assume any color.
+
+9
+00:00:19,800 --> 00:00:20,920
+You can use the Light Leak
+
+10
+00:00:20,920 --> 00:00:23,239
+components directly, or use the
+
+11
+00:00:23,239 --> 00:00:26,519
+new accompanying skill to make a
+
+12
+00:00:26,519 --> 00:00:28,179
+stylish transition between
+
+13
+00:00:28,179 --> 00:00:28,960
+scenes.
+
+14
+00:00:30,079 --> 00:00:31,320
+Sound effects.
+
+15
+00:00:31,320 --> 00:00:33,679
+Unfortunately, AI is pretty bad
+
+16
+00:00:33,679 --> 00:00:36,380
+at finding them online, so we
+
+17
+00:00:36,380 --> 00:00:38,560
+are making our own library of
+
+18
+00:00:38,560 --> 00:00:40,560
+sound effects that anybody can
+
+19
+00:00:40,560 --> 00:00:42,359
+use for free, with no
+
+20
+00:00:42,359 --> 00:00:44,679
+attribution required.
+
+21
+00:00:44,679 --> 00:00:48,039
+We host them on our domain, you
+can just hotlink the sound
+
+22
+00:00:48,039 --> 00:00:51,920
+effects, and we also make sure
+that all the sound effects have
+
+23
+00:00:51,920 --> 00:00:56,640
+the same loudness to get that
+standardized as well.
+
+24
+00:00:56,640 --> 00:01:00,079
+For now, we start with only
+seven sound effects, but we are
+
+25
+00:01:00,079 --> 00:01:01,719
+looking to add more.
+
+26
+00:01:01,719 --> 00:01:04,700
+So if you know how to source
+
+27
+00:01:04,700 --> 00:01:07,239
+good sound effects that we can
+
+28
+00:01:07,239 --> 00:01:08,540
+make freely available to
+
+29
+00:01:08,540 --> 00:01:10,629
+anybody, then please let us
+
+30
+00:01:10,629 --> 00:01:12,109
+know.
+
+31
+00:01:12,109 --> 00:01:14,430
+Render videos on Vercel.
+
+32
+00:01:14,430 --> 00:01:18,349
+We work together with Vercel to
+make rendering on their platform
+
+33
+00:01:18,349 --> 00:01:20,870
+possible and super smooth.
+
+34
+00:01:20,870 --> 00:01:23,989
+There's a new package called
+@remotion/vercel that allows
+
+35
+00:01:23,989 --> 00:01:29,430
+you to create Remotion rendering
+instances using Vercel Sandbox.
+
+36
+00:01:29,430 --> 00:01:33,569
+And also we have a starter
+template where everything is set
+
+37
+00:01:33,569 --> 00:01:35,390
+up out of the box.
+
+38
+00:01:35,390 --> 00:01:37,670
+This is now a first-class server-
+
+39
+00:01:37,670 --> 00:01:39,989
+side rendering solution in
+
+40
+00:01:39,989 --> 00:01:42,989
+Remotion, and it is one of the
+
+41
+00:01:42,989 --> 00:01:44,670
+easiest ways to set up server-
+
+42
+00:01:44,670 --> 00:01:46,189
+side rendering.
+
+43
+00:01:46,189 --> 00:01:48,790
+A small tutorial about this is
+coming out soon.
+
+44
+00:01:48,790 --> 00:01:50,269
+New skills.
+
+45
+00:01:50,269 --> 00:01:51,870
+We looked at what is not working
+
+46
+00:01:51,870 --> 00:01:54,069
+so well, and we wrote new skills
+
+47
+00:01:54,069 --> 00:01:56,750
+for generating voiceovers with
+
+48
+00:01:56,750 --> 00:01:59,329
+ElevenLabs, doing tasks with
+
+49
+00:01:59,329 --> 00:02:00,950
+FFmpeg such as silence
+
+50
+00:02:00,950 --> 00:02:03,189
+detection, doing audio
+
+51
+00:02:03,189 --> 00:02:05,689
+visualization, and exporting
+
+52
+00:02:05,689 --> 00:02:07,829
+transparent videos.
+
+53
+00:02:07,829 --> 00:02:11,110
+All of these tasks should now
+work much smoother.
+
+54
+00:02:11,110 --> 00:02:14,069
+Client-side rendering progress.
+
+55
+00:02:14,069 --> 00:02:15,150
+We are trying to make it
+
+56
+00:02:15,150 --> 00:02:17,710
+possible to render videos purely
+
+57
+00:02:17,710 --> 00:02:19,370
+in the browser, and we've made
+
+58
+00:02:19,370 --> 00:02:21,229
+some good progress with this
+
+59
+00:02:21,229 --> 00:02:23,129
+experimental feature.
+
+60
+00:02:23,129 --> 00:02:24,689
+It is now possible to queue and
+
+61
+00:02:24,689 --> 00:02:27,289
+track multiple renders in the
+
+62
+00:02:27,289 --> 00:02:28,770
+Studio.
+
+63
+00:02:28,770 --> 00:02:30,889
+We added support for exporting
+
+64
+00:02:30,889 --> 00:02:33,870
+in new formats, including now
+
+65
+00:02:33,870 --> 00:02:37,050
+audio formats, and also these
+
+66
+00:02:37,050 --> 00:02:39,849
+new CSS properties are now
+
+67
+00:02:39,849 --> 00:02:40,409
+supported.
+
+68
+00:02:40,409 --> 00:02:43,969
+Make Remotion work better with
+agents.
+
+69
+00:02:43,969 --> 00:02:46,009
+If you use Claude Code or similar
+
+70
+00:02:46,009 --> 00:02:48,110
+to code a video with
+
+71
+00:02:48,110 --> 00:02:50,090
+Remotion, there just are some
+
+72
+00:02:50,090 --> 00:02:52,710
+rough edges and we are trying to
+
+73
+00:02:52,710 --> 00:02:54,009
+fix them.
+
+74
+00:02:54,009 --> 00:02:55,449
+For example, if the Remotion
+
+75
+00:02:55,449 --> 00:02:56,889
+Studio is already running and
+
+76
+00:02:56,889 --> 00:02:58,530
+the AI is trying to start
+
+77
+00:02:58,530 --> 00:03:01,129
+another instance, we now prevent
+
+78
+00:03:01,129 --> 00:03:02,129
+that.
+
+79
+00:03:02,129 --> 00:03:07,289
+The daunting multiple lockfile
+error message is now gone.
+
+80
+00:03:07,289 --> 00:03:10,090
+And also we removed a lot of
+friction by now
+
+81
+00:03:10,090 --> 00:03:12,129
+finally supporting Zod 4.
+
+82
+00:03:12,129 --> 00:03:14,569
+What else can we improve?
+
+83
+00:03:14,569 --> 00:03:15,530
+Let us know.
+
+84
+00:03:15,530 --> 00:03:17,370
+Faster bundling.
+
+85
+00:03:17,370 --> 00:03:19,430
+You can now opt into the Rspack
+
+86
+00:03:19,430 --> 00:03:21,569
+experiment, which just has
+
+87
+00:03:21,569 --> 00:03:23,689
+one purpose: to make things
+
+88
+00:03:23,689 --> 00:03:24,930
+faster.
+
+89
+00:03:24,930 --> 00:03:29,159
+When rendering the video, the
+bundling stage is up to twice as
+
+90
+00:03:29,159 --> 00:03:33,960
+fast, and changes made to your
+code will be reflected on the
+
+91
+00:03:33,960 --> 00:03:36,080
+canvas much faster.
+
+92
+00:03:36,080 --> 00:03:39,599
+You can opt in to this today,
+and we will make it the default
+
+93
+00:03:39,599 --> 00:03:42,080
+in a future version of Remotion.
+
+94
+00:03:42,080 --> 00:03:45,199
+And now, a little sneak peek of
+what's next.
+
+95
+00:03:45,199 --> 00:03:48,840
+We hear that you want Remotion
+to become easier to use, and for
+
+96
+00:03:48,840 --> 00:03:52,439
+a long time we did not know how
+to achieve that without
+
+97
+00:03:52,439 --> 00:03:57,280
+compromising on the dynamicness
+that you get when everything is
+
+98
+00:03:57,280 --> 00:03:58,800
+expressed as code.
+
+99
+00:03:58,800 --> 00:04:02,759
+We are now prototyping a new
+Visual Mode for the Remotion
+
+100
+00:04:02,759 --> 00:04:07,319
+Studio, which will allow you to
+interactively change many things
+
+101
+00:04:07,319 --> 00:04:11,360
+about your video while still
+writing everything back as
+
+102
+00:04:11,360 --> 00:04:12,840
+regular React code.
+
+103
+00:04:12,840 --> 00:04:15,780
+We want to give you multiple
+options to edit your video,
+
+104
+00:04:15,780 --> 00:04:19,279
+whether that is by hand,
+programmatically or with the
+
+105
+00:04:19,279 --> 00:04:20,639
+help of AI.
+
+106
+00:04:20,639 --> 00:04:25,240
+Whatever workflow fits best to
+achieve your goal, while always
+
+107
+00:04:25,240 --> 00:04:30,000
+keeping code as the dynamic
+source of truth.
+
+108
+00:04:30,000 --> 00:04:34,720
+We will share more previews with
+you as we progress on this.
+
+109
+00:04:34,720 --> 00:04:37,480
+Thank you for watching and see
+you in the next video.

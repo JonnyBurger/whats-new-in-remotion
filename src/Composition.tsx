@@ -1,7 +1,9 @@
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { z } from "zod";
 import { Video, Audio } from "@remotion/media";
 import { TransitionSeries } from "@remotion/transitions";
 import { LightLeak } from "@remotion/light-leaks";
+import { Scene1 } from "./Scene1";
 import { Scene2 } from "./Scene2";
 import { Scene3 } from "./Scene3";
 import { Scene4 } from "./Scene4";
@@ -10,6 +12,14 @@ import { Scene6 } from "./Scene6";
 import { Scene7 } from "./Scene7";
 import { Scene8 } from "./Scene8";
 import { Scene9 } from "./Scene9";
+import { Scene10 } from "./Scene10";
+import { Scene11 } from "./Scene11";
+
+export const MyCompositionSchema = z.object({
+  platform: z.enum(["youtube", "x", "linkedin"]),
+});
+
+export type MyCompositionProps = z.infer<typeof MyCompositionSchema>;
 
 export const VIDEO_FILES = [
   "whats1.mov",
@@ -43,7 +53,7 @@ const SCENE_NAMES: Record<string, string> = {
 // Detected via ffmpeg silencedetect using adaptive per-video EBU R128 loudness threshold
 export const SILENCES: Record<string, { leadingEnd: number; trailingStart: number }> =
   {
-    "whats1.mov": { leadingEnd: 0, trailingStart: 4.67 },
+    "whats1.mov": { leadingEnd: 0.9, trailingStart: 4.67 },
     "whats2.mov": { leadingEnd: 6.37, trailingStart: 31.8 },
     "whats3.mov": { leadingEnd: 2.3, trailingStart: 44.5 },
     "whats4.mov": { leadingEnd: 1.5, trailingStart: 38.77 },
@@ -75,7 +85,7 @@ const VideoScene: React.FC<{ file: string }> = ({ file }) => {
   );
 };
 
-export const MyComposition = () => {
+export const MyComposition: React.FC<MyCompositionProps> = ({ platform }) => {
   const { fps } = useVideoConfig();
   const overlayDuration = Math.round(0.5 * fps);
 
@@ -88,7 +98,7 @@ export const MyComposition = () => {
 
           elements.push(
             <TransitionSeries.Sequence key={file} durationInFrames={durationInFrames} premountFor={30} name={SCENE_NAMES[file]}>
-              {file === "whats2.mov" ? <Scene2 /> : file === "whats3.mov" ? <Scene3 /> : file === "whats4.mov" ? <Scene4 /> : file === "whats5.mov" ? <Scene5 /> : file === "whats6.mov" ? <Scene6 /> : file === "whats7.mov" ? <Scene7 /> : file === "whats8.mov" ? <Scene8 /> : file === "whats9.mov" ? <Scene9 /> : <VideoScene file={file} />}
+              {file === "whats1.mov" ? <Scene1 /> : file === "whats2.mov" ? <Scene2 /> : file === "whats3.mov" ? <Scene3 /> : file === "whats4.mov" ? <Scene4 /> : file === "whats5.mov" ? <Scene5 /> : file === "whats6.mov" ? <Scene6 /> : file === "whats7.mov" ? <Scene7 /> : file === "whats8.mov" ? <Scene8 /> : file === "whats9.mov" ? <Scene9 /> : file === "whats10.mov" ? <Scene10 /> : file === "whats11.mov" ? <Scene11 platform={platform} /> : <VideoScene file={file} />}
             </TransitionSeries.Sequence>,
           );
 

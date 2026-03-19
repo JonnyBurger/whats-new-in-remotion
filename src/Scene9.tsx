@@ -1,4 +1,9 @@
-import { AbsoluteFill, interpolate, staticFile, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  staticFile,
+  useVideoConfig,
+} from "remotion";
 import { Video } from "@remotion/media";
 import { SILENCES } from "./Composition";
 import { SlideInOverlay, useSlideInProgress } from "./SlideInOverlay";
