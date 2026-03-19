@@ -4,6 +4,12 @@ import { TransitionSeries } from "@remotion/transitions";
 import { LightLeak } from "@remotion/light-leaks";
 import { Scene2 } from "./Scene2";
 import { Scene3 } from "./Scene3";
+import { Scene4 } from "./Scene4";
+import { Scene5 } from "./Scene5";
+import { Scene6 } from "./Scene6";
+import { Scene7 } from "./Scene7";
+import { Scene8 } from "./Scene8";
+import { Scene9 } from "./Scene9";
 
 export const VIDEO_FILES = [
   "whats1.mov",
@@ -19,14 +25,28 @@ export const VIDEO_FILES = [
   "whats11.mov",
 ];
 
+const SCENE_NAMES: Record<string, string> = {
+  "whats1.mov": "Intro",
+  "whats2.mov": "Light Leaks",
+  "whats3.mov": "Sound Effects",
+  "whats4.mov": "Render on Vercel",
+  "whats5.mov": "New Skills",
+  "whats6.mov": "Web Renderer Progress",
+  "whats7.mov": "Work better with Agents",
+  "whats8.mov": "Rspack",
+  "whats9.mov": "Preview: Visual Mode",
+  "whats10.mov": "Mediabunny",
+  "whats11.mov": "Outro",
+};
+
 // Leading silence end (seconds) and trailing silence start (seconds) for each video
 // Detected via ffmpeg silencedetect using adaptive per-video EBU R128 loudness threshold
 export const SILENCES: Record<string, { leadingEnd: number; trailingStart: number }> =
   {
     "whats1.mov": { leadingEnd: 0, trailingStart: 4.67 },
     "whats2.mov": { leadingEnd: 6.37, trailingStart: 31.8 },
-    "whats3.mov": { leadingEnd: 2.3, trailingStart: 43.81 },
-    "whats4.mov": { leadingEnd: 2.24, trailingStart: 38.77 },
+    "whats3.mov": { leadingEnd: 2.3, trailingStart: 44.5 },
+    "whats4.mov": { leadingEnd: 1.5, trailingStart: 38.77 },
     "whats5.mov": { leadingEnd: 3.04, trailingStart: 25.31 },
     "whats6.mov": { leadingEnd: 2.32, trailingStart: 31.64 },
     "whats7.mov": { leadingEnd: 4.21, trailingStart: 39.27 },
@@ -67,8 +87,8 @@ export const MyComposition = () => {
           const elements: React.ReactNode[] = [];
 
           elements.push(
-            <TransitionSeries.Sequence key={file} durationInFrames={durationInFrames} premountFor={30}>
-              {file === "whats2.mov" ? <Scene2 /> : file === "whats3.mov" ? <Scene3 /> : <VideoScene file={file} />}
+            <TransitionSeries.Sequence key={file} durationInFrames={durationInFrames} premountFor={30} name={SCENE_NAMES[file]}>
+              {file === "whats2.mov" ? <Scene2 /> : file === "whats3.mov" ? <Scene3 /> : file === "whats4.mov" ? <Scene4 /> : file === "whats5.mov" ? <Scene5 /> : file === "whats6.mov" ? <Scene6 /> : file === "whats7.mov" ? <Scene7 /> : file === "whats8.mov" ? <Scene8 /> : file === "whats9.mov" ? <Scene9 /> : <VideoScene file={file} />}
             </TransitionSeries.Sequence>,
           );
 
@@ -76,11 +96,28 @@ export const MyComposition = () => {
           if (index === 1) {
             elements.push(
               <TransitionSeries.Overlay key="ll-2-3" durationInFrames={overlayDuration}>
-                <AbsoluteFill >
+                <AbsoluteFill>
                   <LightLeak seed={14} style={{ opacity: 0.7 }} />
                 </AbsoluteFill>
-                <AbsoluteFill >
+                <AbsoluteFill>
                   <LightLeak seed={10} style={{ opacity: 0.7 }} />
+                </AbsoluteFill>
+                <Sequence from={0} layout="none">
+                  <Audio src="https://remotion.media/whoosh.wav" volume={0.1} />
+                </Sequence>
+              </TransitionSeries.Overlay>,
+            );
+          }
+
+          // Light leak overlay + whoosh between scene 3 and 4
+          if (index === 2) {
+            elements.push(
+              <TransitionSeries.Overlay key="ll-3-4" durationInFrames={overlayDuration}>
+                <AbsoluteFill>
+                  <LightLeak seed={8} style={{ opacity: 0.7 }} />
+                </AbsoluteFill>
+                <AbsoluteFill>
+                  <LightLeak seed={19} style={{ opacity: 0.7 }} />
                 </AbsoluteFill>
                 <Sequence from={0} layout="none">
                   <Audio src="https://remotion.media/whoosh.wav" volume={0.1} />

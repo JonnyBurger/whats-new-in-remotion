@@ -1,85 +1,130 @@
 import {
   AbsoluteFill,
-  Img,
   Sequence,
   interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { ImageBRoll } from "./ImageBRoll";
 import { Video } from "@remotion/media";
 import { SILENCES } from "./Composition";
-import { SlideInOverlay } from "./SlideInOverlay";
+import { SlideInOverlay, useSlideInProgress } from "./SlideInOverlay";
 import { NumberedChapter } from "./NumberedChapter";
 
 const FILE = "whats3.mov";
 
-export const Scene3: React.FC = () => {
+const SFX_URLS = [
+  "https://remotion.media/whip.wav",
+  "https://remotion.media/whoosh.wav",
+  "https://remotion.media/page-turn.wav",
+  "https://remotion.media/switch.wav",
+  "https://remotion.media/mouse-click.wav",
+  "https://remotion.media/shutter-modern.wav",
+  "https://remotion.media/shutter-old.wav",
+  "https://remotion.media/ding.wav",
+  "https://remotion.media/bruh.wav",
+  "https://remotion.media/vine-boom.wav",
+  "https://remotion.media/windows-xp-error.wav",
+];
+
+// Repeat URLs enough to fill scroll
+const REPEATED_URLS = [...SFX_URLS, ...SFX_URLS, ...SFX_URLS, ...SFX_URLS];
+
+const SfxUrlList: React.FC = () => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const LINE_HEIGHT = 160;
+  const SCROLL_SPEED = 40; // pixels per second
+
+  const scrollY = -(frame / fps) * SCROLL_SPEED;
+
+  const FADE_HEIGHT = 200;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "white", overflow: "hidden" }}>
+      <div
+        style={{
+          transform: `translateY(${scrollY}px)`,
+          padding: "80px 40px",
+        }}
+      >
+        {REPEATED_URLS.map((url, i) => (
+          <div
+            key={i}
+            style={{
+              fontFamily: "GT Planar",
+              fontSize: 38,
+              fontWeight: 500,
+              color: "#333",
+              height: LINE_HEIGHT,
+              display: "flex",
+              alignItems: "center",
+              whiteSpace: "nowrap",
+              borderBottom: "1px solid #e0e0e0",
+              marginLeft: -40,
+              marginRight: -40,
+              paddingLeft: 40,
+            }}
+          >
+            {url.replace("https://", "")}
+          </div>
+        ))}
+      </div>
+      {/* Top fade mask */}
+      <AbsoluteFill
+        style={{
+          height: FADE_HEIGHT,
+          bottom: "auto",
+          background: "linear-gradient(to bottom, white, transparent)",
+          pointerEvents: "none",
+        }}
+      />
+      {/* Bottom fade mask */}
+      <AbsoluteFill
+        style={{
+          height: FADE_HEIGHT,
+          top: "auto",
+          background: "linear-gradient(to top, white, transparent)",
+          pointerEvents: "none",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export const Scene3: React.FC = () => {
   const { fps } = useVideoConfig();
   const silence = SILENCES[FILE];
   const trimBefore = Math.floor(silence.leadingEnd * fps);
   const trimAfter = Math.ceil(silence.trailingStart * fps);
 
-  // Screenshot overlay starting at frame 440
-  const ssStart = 440;
-  const ssDuration = Math.round(4 * fps);
-  const ssFade = 0.2 * fps;
-  const localFrame = frame - ssStart;
-
-  const ssOpacity = interpolate(
-    localFrame,
-    [0, ssFade, ssDuration - ssFade, ssDuration],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
-
-  // Zoom in slightly (1.15x) and pan from top to bottom
-  const ssScale = 1.15;
-  // At scale 1.15, the image is bigger than the container.
-  // We pan the image vertically from showing the top to showing the bottom.
-  // The visible height at this scale = containerHeight / scale
-  // The overflow = imgDisplayHeight - visibleHeight
-  const ssTranslateY = interpolate(
-    localFrame,
-    [0, ssDuration],
-    [0, -15],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  // Combine progress from both overlays to shift background
+  const overlay1Progress = useSlideInProgress({ startAt: 0.5 });
+  const overlay2Progress = useSlideInProgress({ startAt: 590 / fps, slideInDuration: 1, holdDuration: 3.5, slideOutDuration: 1 });
+  const combinedProgress = Math.max(overlay1Progress, overlay2Progress);
+  const videoX = interpolate(combinedProgress, [0, 1], [0, -20]);
 
   return (
     <AbsoluteFill>
-      <SlideInOverlay
-        startAt={0.5}
-        background={
-          <Video
-            src={staticFile(FILE)}
-            trimBefore={trimBefore}
-            trimAfter={trimAfter}
-          />
-        }
-      >
+      <AbsoluteFill style={{ transform: `translateX(${videoX}%)` }}>
+        <Video
+          src={staticFile(FILE)}
+          trimBefore={trimBefore}
+          trimAfter={trimAfter}
+        />
+      </AbsoluteFill>
+      <SlideInOverlay startAt={0.5}>
         <NumberedChapter chapterNumber={2} chapterTitle="Sound Effects" />
       </SlideInOverlay>
-      <Sequence from={ssStart} durationInFrames={ssDuration} layout="none">
-        <AbsoluteFill
-          style={{
-            backgroundColor: "white",
-            justifyContent: "center",
-            alignItems: "center",
-            opacity: ssOpacity,
-          }}
-        >
-          <Img
-            src={staticFile("sfx-screenshot.png")}
-            style={{
-              height: "100%",
-              objectFit: "contain",
-              transformOrigin: "top center",
-              transform: `scale(${ssScale}) translateY(${ssTranslateY}%)`,
-            }}
-          />
-        </AbsoluteFill>
+      <Sequence from={440} durationInFrames={Math.round(4 * fps)} layout="none">
+        <ImageBRoll src="sfx-screenshot.png" />
+      </Sequence>
+      <Sequence from={590} layout="none">
+        <SlideInOverlay startAt={0}>
+          <SfxUrlList />
+        </SlideInOverlay>
       </Sequence>
     </AbsoluteFill>
   );

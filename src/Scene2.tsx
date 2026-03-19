@@ -9,7 +9,8 @@ import {
 import { Video } from "@remotion/media";
 import { SILENCES } from "./Composition";
 import { LightLeakGrid } from "./LightLeakGrid";
-import { SlideInOverlay } from "./SlideInOverlay";
+import { SlideInOverlay, useSlideInProgress } from "./SlideInOverlay";
+import { VideoBRoll } from "./VideoBRoll";
 import { NumberedChapter } from "./NumberedChapter";
 import { Prompt } from "./Prompt";
 
@@ -33,59 +34,30 @@ export const Scene2: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
+  const overlayProgress = useSlideInProgress({ startAt: 0.5 });
+  const videoX = interpolate(overlayProgress, [0, 1], [0, -20]);
+
   return (
     <AbsoluteFill>
-      <SlideInOverlay
-        startAt={0.5}
-        background={
-          <Video
-            src={staticFile(FILE)}
-            trimBefore={trimBefore}
-            trimAfter={trimAfter}
-          />
-        }
-      >
+      <AbsoluteFill style={{ transform: `translateX(${videoX}%)` }}>
+        <Video
+          src={staticFile(FILE)}
+          trimBefore={trimBefore}
+          trimAfter={trimAfter}
+          playbackRate={1}
+        />
+      </AbsoluteFill>
+      <SlideInOverlay startAt={0.5}>
         <NumberedChapter chapterNumber={1} chapterTitle="Light Leaks" />
       </SlideInOverlay>
       <Sequence from={540} durationInFrames={Math.round(3 * fps)} layout="none">
-        {(() => {
-          const srDuration = Math.round(3 * fps);
-          const srFade = 0.2 * fps;
-          const localFrame = frame - 540;
-          const srOpacity = interpolate(
-            localFrame,
-            [0, srFade, srDuration - srFade, srDuration],
-            [0, 1, 1, 0],
-            { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-          );
-          const srScale = interpolate(localFrame, [0, srDuration], [1, 1.05], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          });
-          return (
-            <AbsoluteFill
-              style={{
-                backgroundColor: "white",
-                justifyContent: "center",
-                alignItems: "center",
-                opacity: srOpacity,
-              }}
-            >
-              <Video
-                src={staticFile("screen-recording.mov")}
-                muted
-                style={{
-                  height: "100%",
-                  objectFit: "contain",
-                  transformOrigin: "top center",
-                  transform: `scale(${srScale})`,
-                }}
-              />
-            </AbsoluteFill>
-          );
-        })()}
+        <VideoBRoll src="screen-recording.mov" />
       </Sequence>
-      <Sequence from={655} durationInFrames={Math.round(3.7 * fps)} layout="none">
+      <Sequence
+        from={655}
+        durationInFrames={Math.round(3.7 * fps)}
+        layout="none"
+      >
         {(() => {
           const promptDuration = Math.round(3.7 * fps);
           const fadeOut = 0.2 * fps;
@@ -98,13 +70,20 @@ export const Scene2: React.FC = () => {
           );
           return (
             <AbsoluteFill style={{ opacity: promptOpacity }}>
-              <Prompt prompt="Add a Light Leak transition between scenes" thinkingIndex={5} />
+              <Prompt
+                prompt="Add a Light Leak transition between scenes"
+                thinkingIndex={5}
+              />
             </AbsoluteFill>
           );
         })()}
       </Sequence>
       {llOpacity > 0 && (
-        <Sequence from={Math.floor(llStart)} durationInFrames={Math.ceil(llEnd - llStart)} layout="none">
+        <Sequence
+          from={Math.floor(llStart)}
+          durationInFrames={Math.ceil(llEnd - llStart)}
+          layout="none"
+        >
           <AbsoluteFill style={{ opacity: llOpacity }}>
             <LightLeakGrid durationInFrames={Math.ceil(llEnd - llStart)} />
           </AbsoluteFill>

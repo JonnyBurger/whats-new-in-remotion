@@ -1,6 +1,5 @@
 import {
   AbsoluteFill,
-  Audio,
   continueRender,
   delayRender,
   Sequence,
@@ -9,6 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { Audio } from "@remotion/media";
 
 const BLUE = "#4290f5";
 
