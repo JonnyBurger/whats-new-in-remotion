@@ -35,7 +35,7 @@ they can assume any color.
 
 9
 00:00:19,800 --> 00:00:20,920
-You can use the Light Leak
+You can use the <LightLeak>
 
 10
 00:00:20,920 --> 00:00:23,239
@@ -131,7 +131,7 @@ Render videos on Vercel.
 
 32
 00:01:14,430 --> 00:01:18,349
-We work together with Vercel to
+We worked together with Vercel to
 make rendering on their platform
 
 33
@@ -282,7 +282,7 @@ supported.
 68
 00:02:40,409 --> 00:02:43,969
 Make Remotion work better with
-agents.
+Agents.
 
 69
 00:02:43,969 --> 00:02:46,009
@@ -290,7 +290,7 @@ If you use Claude Code or similar
 
 70
 00:02:46,009 --> 00:02:48,110
-to code a video with
+to vibe code a video with
 
 71
 00:02:48,110 --> 00:02:50,090
