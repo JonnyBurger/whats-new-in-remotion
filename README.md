@@ -1,54 +1,9 @@
-# Remotion video
+# What's New in Remotion
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+This project has moved to the Remotion monorepo.
 
-Welcome to your Remotion project!
+The canonical source is now:
 
-## Commands
+**[remotion-dev/remotion → `packages/brand/src/announcements/whats-new-in-remotion`](https://github.com/remotion-dev/remotion/tree/main/packages/brand/src/announcements/whats-new-in-remotion)**
 
-**Install Dependencies**
-
-```console
-bun install
-```
-
-**Start Preview**
-
-```console
-bun run dev
-```
-
-**Render video**
-
-```console
-bunx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-bunx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Please make future changes there.
