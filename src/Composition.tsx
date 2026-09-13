@@ -1,6 +1,6 @@
-import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence } from "remotion";
 import { z } from "zod";
-import { Video, Audio } from "@remotion/media";
+import { Audio } from "@remotion/media";
 import { TransitionSeries } from "@remotion/transitions";
 import { LightLeak } from "@remotion/light-leaks";
 import { Scene1 } from "./Scene1";
@@ -35,109 +35,128 @@ export const VIDEO_FILES = [
   "whats11.mov",
 ];
 
-const SCENE_NAMES: Record<string, string> = {
-  "whats1.mov": "Intro",
-  "whats2.mov": "Light Leaks",
-  "whats3.mov": "Sound Effects",
-  "whats4.mov": "Render on Vercel",
-  "whats5.mov": "New Skills",
-  "whats6.mov": "Web Renderer Progress",
-  "whats7.mov": "Work better with Agents",
-  "whats8.mov": "Rspack",
-  "whats9.mov": "Preview: Visual Mode",
-  "whats10.mov": "Mediabunny",
-  "whats11.mov": "Outro",
-};
-
 // Leading silence end (seconds) and trailing silence start (seconds) for each video
 // Detected via ffmpeg silencedetect using adaptive per-video EBU R128 loudness threshold
-export const SILENCES: Record<string, { leadingEnd: number; trailingStart: number }> =
-  {
-    "whats1.mov": { leadingEnd: 0.9, trailingStart: 4.67 },
-    "whats2.mov": { leadingEnd: 6.37, trailingStart: 31.8 },
-    "whats3.mov": { leadingEnd: 2.3, trailingStart: 44.5 },
-    "whats4.mov": { leadingEnd: 1.5, trailingStart: 38.77 },
-    "whats5.mov": { leadingEnd: 3.04, trailingStart: 25.31 },
-    "whats6.mov": { leadingEnd: 2.32, trailingStart: 31.64 },
-    "whats7.mov": { leadingEnd: 4.21, trailingStart: 39.27 },
-    "whats8.mov": { leadingEnd: 2.7, trailingStart: 29 },
-    "whats9.mov": { leadingEnd: 1.5, trailingStart: 18.5 },
-    "whats10.mov": { leadingEnd: 1.84, trailingStart: 15.85 },
-    "whats11.mov": { leadingEnd: 3.27, trailingStart: 28 },
-  };
-
-const getDuration = (file: string, fps: number) => {
-  const silence = SILENCES[file];
-  const trimBefore = Math.floor(silence.leadingEnd * fps);
-  const trimAfter = Math.ceil(silence.trailingStart * fps);
-  return { trimBefore, trimAfter, durationInFrames: trimAfter - trimBefore };
-};
-
-const VideoScene: React.FC<{ file: string }> = ({ file }) => {
-  const { fps } = useVideoConfig();
-  const { trimBefore, trimAfter } = getDuration(file, fps);
-  return (
-    <Video
-      src={staticFile(file)}
-      trimBefore={trimBefore}
-      trimAfter={trimAfter}
-    />
-  );
+export const SILENCES: Record<
+  string,
+  { leadingEnd: number; trailingStart: number }
+> = {
+  "whats1.mov": { leadingEnd: 0.9, trailingStart: 4.67 },
+  "whats2.mov": { leadingEnd: 6.37, trailingStart: 31.8 },
+  "whats3.mov": { leadingEnd: 2.3, trailingStart: 44.5 },
+  "whats4.mov": { leadingEnd: 1.5, trailingStart: 38.77 },
+  "whats5.mov": { leadingEnd: 3.04, trailingStart: 25.31 },
+  "whats6.mov": { leadingEnd: 2.32, trailingStart: 31.64 },
+  "whats7.mov": { leadingEnd: 4.21, trailingStart: 39.27 },
+  "whats8.mov": { leadingEnd: 2.7, trailingStart: 29 },
+  "whats9.mov": { leadingEnd: 1.5, trailingStart: 18.5 },
+  "whats10.mov": { leadingEnd: 1.84, trailingStart: 15.85 },
+  "whats11.mov": { leadingEnd: 3.27, trailingStart: 28 },
 };
 
 export const MyComposition: React.FC<MyCompositionProps> = ({ platform }) => {
-  const { fps } = useVideoConfig();
-  const overlayDuration = Math.round(0.5 * fps);
-
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <TransitionSeries>
-        {VIDEO_FILES.map((file, index) => {
-          const { durationInFrames } = getDuration(file, fps);
-          const elements: React.ReactNode[] = [];
-
-          elements.push(
-            <TransitionSeries.Sequence key={file} durationInFrames={durationInFrames} premountFor={30} name={SCENE_NAMES[file]}>
-              {file === "whats1.mov" ? <Scene1 /> : file === "whats2.mov" ? <Scene2 /> : file === "whats3.mov" ? <Scene3 /> : file === "whats4.mov" ? <Scene4 /> : file === "whats5.mov" ? <Scene5 /> : file === "whats6.mov" ? <Scene6 /> : file === "whats7.mov" ? <Scene7 /> : file === "whats8.mov" ? <Scene8 /> : file === "whats9.mov" ? <Scene9 /> : file === "whats10.mov" ? <Scene10 /> : file === "whats11.mov" ? <Scene11 platform={platform} /> : <VideoScene file={file} />}
-            </TransitionSeries.Sequence>,
-          );
-
-          // Light leak overlay + whoosh between scene 2 and 3
-          if (index === 1) {
-            elements.push(
-              <TransitionSeries.Overlay key="ll-2-3" durationInFrames={overlayDuration}>
-                <AbsoluteFill>
-                  <LightLeak seed={14} style={{ opacity: 0.7 }} />
-                </AbsoluteFill>
-                <AbsoluteFill>
-                  <LightLeak seed={10} style={{ opacity: 0.7 }} />
-                </AbsoluteFill>
-                <Sequence from={0} layout="none">
-                  <Audio src="https://remotion.media/whoosh.wav" volume={0.1} />
-                </Sequence>
-              </TransitionSeries.Overlay>,
-            );
-          }
-
-          // Light leak overlay + whoosh between scene 3 and 4
-          if (index === 2) {
-            elements.push(
-              <TransitionSeries.Overlay key="ll-3-4" durationInFrames={overlayDuration}>
-                <AbsoluteFill>
-                  <LightLeak seed={8} style={{ opacity: 0.7 }} />
-                </AbsoluteFill>
-                <AbsoluteFill>
-                  <LightLeak seed={19} style={{ opacity: 0.7 }} />
-                </AbsoluteFill>
-                <Sequence from={0} layout="none">
-                  <Audio src="https://remotion.media/whoosh.wav" volume={0.1} />
-                </Sequence>
-              </TransitionSeries.Overlay>,
-            );
-          }
-
-          return elements;
-        })}
+        <TransitionSeries.Sequence
+          durationInFrames={114}
+          premountFor={30}
+          name="Intro"
+        >
+          <Scene1 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={763}
+          premountFor={30}
+          name="Light Leaks"
+        >
+          <Scene2 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Overlay durationInFrames={15}>
+          <AbsoluteFill>
+            <LightLeak seed={14} style={{ opacity: 0.7 }} />
+          </AbsoluteFill>
+          <AbsoluteFill>
+            <LightLeak seed={10} style={{ opacity: 0.7 }} />
+          </AbsoluteFill>
+          <Sequence name="Light leak whoosh" layout="none">
+            <Audio src="https://remotion.media/whoosh.wav" volume={0.1} />
+          </Sequence>
+        </TransitionSeries.Overlay>
+        <TransitionSeries.Sequence
+          durationInFrames={1266}
+          premountFor={30}
+          name="Sound Effects"
+        >
+          <Scene3 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Overlay durationInFrames={15}>
+          <AbsoluteFill>
+            <LightLeak seed={8} style={{ opacity: 0.7 }} />
+          </AbsoluteFill>
+          <AbsoluteFill>
+            <LightLeak seed={19} style={{ opacity: 0.7 }} />
+          </AbsoluteFill>
+          <Sequence name="Light leak whoosh" layout="none">
+            <Audio src="https://remotion.media/whoosh.wav" volume={0.1} />
+          </Sequence>
+        </TransitionSeries.Overlay>
+        <TransitionSeries.Sequence
+          durationInFrames={1119}
+          premountFor={30}
+          name="Render on Vercel"
+        >
+          <Scene4 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={669}
+          premountFor={30}
+          name="New Skills"
+        >
+          <Scene5 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={881}
+          premountFor={30}
+          name="Web Renderer Progress"
+        >
+          <Scene6 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={1053}
+          premountFor={30}
+          name="Work better with Agents"
+        >
+          <Scene7 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={789}
+          premountFor={30}
+          name="Rspack"
+        >
+          <Scene8 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={510}
+          premountFor={30}
+          name="Preview: Visual Mode"
+        >
+          <Scene9 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={421}
+          premountFor={30}
+          name="Mediabunny"
+        >
+          <Scene10 />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Sequence
+          durationInFrames={742}
+          premountFor={30}
+          name="Outro"
+        >
+          <Scene11 platform={platform} />
+        </TransitionSeries.Sequence>
       </TransitionSeries>
     </AbsoluteFill>
   );

@@ -21,8 +21,8 @@ export const Scene11: React.FC<{ platform: EndCardPlatform }> = ({ platform }) =
   const videoX = interpolate(overlayProgress, [0, 1], [0, -20]);
 
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ transform: `translateX(${videoX}%)` }}>
+    <AbsoluteFill name={"Video"}>
+      <AbsoluteFill style={{ transform: `translateX(${videoX}%)` }} name={"Container"}>
         <Video
           src={staticFile(FILE)}
           trimBefore={trimBefore}
